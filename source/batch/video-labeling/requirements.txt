@@ -1,0 +1,27 @@
+# Core dependencies
+watchtower==3.0.1  # CloudWatch logging handler
+Pillow==10.3.0  # For image processing
+numpy==1.24.3
+opencv-python-headless==4.8.1.78
+
+# AWS SDK
+boto3==1.34.0  # AWS SDK for Python
+botocore==1.34.0  # AWS SDK core
+
+# Utilities
+python-dotenv==1.0.0  # Environment variable management
+pydantic==2.3.0  # Data validation
+structlog==23.1.0  # Structured logging
+requests>=2.31.0
+
+# Testing
+pytest==7.4.2
+pytest-cov==4.1.0
+pytest-mock==3.11.1
+moto==4.2.4  # AWS service mocking
+
+# Development tools
+black==23.7.0  # Code formatting
+isort==5.12.0  # Import sorting
+mypy==1.5.1  # Static type checking
+flake8==6.1.0  # Code linting

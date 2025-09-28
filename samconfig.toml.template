@@ -1,0 +1,47 @@
+version = 0.1
+[default]
+[default.deploy]
+[default.deploy.parameters]
+stack_name = "ad-insight-hub"
+s3_bucket = "aws-sam-cli-managed-default-samclisourcebucket-XXXXXXXXXXXX"
+s3_prefix = "ad-insight-hub"
+region = "us-west-2"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM CAPABILITY_NAMED_IAM"
+parameter_overrides = "Environment=\"dev\" UploadBucket=\"upload-zhuhl2\" AvailabilityZoneA=\"us-west-2a\" AvailabilityZoneB=\"us-west-2b\""
+image_repositories = []
+resolve_s3 = true
+
+[prod]
+[prod.deploy]
+[prod.deploy.parameters]
+stack_name = "ad-insight-hub-prod"
+s3_bucket = "aws-sam-cli-managed-default-samclisourcebucket-XXXXXXXXXXXX"
+s3_prefix = "ad-insight-hub-prod"
+region = "us-west-2"
+confirm_changeset = true
+capabilities = ["CAPABILITY_IAM", "CAPABILITY_NAMED_IAM"]
+parameter_overrides = [
+  "Environment=prod",
+  "DomainName=ad-insight-hub.example.com",
+  "AvailabilityZoneA=us-west-2a",
+  "AvailabilityZoneB=us-west-2b"
+]
+image_repositories = []
+
+[dev]
+[dev.deploy]
+[dev.deploy.parameters]
+stack_name = "ad-insight-hub-dev"
+s3_bucket = "aws-sam-cli-managed-default-samclisourcebucket-XXXXXXXXXXXX"
+s3_prefix = "ad-insight-hub-dev"
+region = "us-west-2"
+confirm_changeset = true
+capabilities = ["CAPABILITY_IAM", "CAPABILITY_NAMED_IAM"]
+parameter_overrides = [
+  "Environment=dev",
+  "DomainName=dev.ad-insight-hub.example.com",
+  "AvailabilityZoneA=us-west-2a",
+  "AvailabilityZoneB=us-west-2b"
+]
+image_repositories = []

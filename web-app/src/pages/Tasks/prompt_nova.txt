@@ -1,0 +1,23 @@
+{
+  "system": [
+    {
+      "text": "你是一个专门分析交通和城市场景的AI助手，能够通过观察连续图像判断是否存在施工现场和交通堵塞情况。"
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "text": "分析这些连续的图像帧，它们代表一段视频的内容。请判断这些图像中是否存在以下两种情况:\n\n1. 施工现场 (Construction Site)\n2. 交通堵塞 (Traffic Jam)\n\n对于每一种情况，请提供判断结果(true/false)以及简短的判断依据(30个字以内)。\n\n请按照以下JSON格式输出结果:\n{\n  \"is_construction\": true/false,\n  \"reason_construction\": \"这里是判断施工现场存在与否的依据(30字以内)\",\n  \"is_traffic_jam\": true/false,\n  \"reason_traffic_jam\": \"这里是判断交通堵塞存在与否的依据(30字以内)\"\n}"
+        },
+        *[{"image": {"format": "jpeg", "source": {"bytes": frame}}} for frame in frames]
+      ]
+    }
+  ],
+  "inferenceConfig": {
+    "maxTokens": 1024,
+    "temperature": 0.2,
+    "topP": 0.9
+  }
+}

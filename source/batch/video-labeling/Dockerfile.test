@@ -1,0 +1,52 @@
+# Use AWS Graviton2 compatible base image
+FROM public.ecr.aws/amazonlinux/amazonlinux:2023-arm64
+
+# Install system dependencies
+RUN dnf update -y && \
+    dnf install -y \
+    python3 \
+    python3-pip \
+    python3-devel \
+    ffmpeg \
+    gcc \
+    make \
+    && dnf clean all
+
+# Set working directory
+WORKDIR /app
+
+# Copy requirements file
+COPY requirements.txt .
+
+# Install Python dependencies including test dependencies
+RUN pip3 install --no-cache-dir -r requirements.txt && \
+    pip3 install --no-cache-dir \
+    pytest==7.4.2 \
+    pytest-cov==4.1.0 \
+    pytest-mock==3.11.1 \
+    black==23.7.0 \
+    isort==5.12.0 \
+    mypy==1.5.1 \
+    flake8==6.1.0
+
+# Copy source code and tests
+COPY src/ src/
+
+# Set environment variables
+ENV PYTHONPATH=/app/src \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+# Set up test configuration
+COPY pytest.ini .
+COPY mypy.ini .
+COPY .flake8 .
+
+# Default command
+CMD ["pytest", "-v"]
+
+# Labels
+LABEL maintainer="Your Name <your.email@example.com>" \
+      version="1.0.0" \
+      description="Test environment for frame extraction service" \
+      org.opencontainers.image.source="https://github.com/yourusername/ad-insight-hub"

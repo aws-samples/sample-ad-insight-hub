@@ -1,0 +1,17 @@
+{
+  "model": "mistralai/Pixtral-12B-2409",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "你是一个汽车自动驾驶数据标注员，将按要求完成下文描述的视频标注任务：\n    请分析前面的系列图片，这些图片是从一个视频中每隔 1.58 秒顺序提取的。\n    请考虑时间顺序和时间间隔，尽可能详细地分析这些图片代表的视频内容，并判断视频中是否存在道路施工场景。\n\n    请严格按照以下 JSON 结构返回分析结果：\n    {\n        \"video_content\": \"用不超过50个中文字符总结视频符合道路施工场景的特征(必须用中文描述, 内容中不要出现双引号, 必要时用单引号代替, 并严格按照JSON字符串规则使用反斜杠对特殊字符进行转义, 如果没做转义我就开除你。)\",\n        \"is_road_construction\": true 或 false  // true 表示存在道路施工场景, false 表示不存在\n    }\n\n    请确保您的回答是有效的 JSON 格式（不在 JSON 前后增加任何字符），可以直接被解析。"
+        },
+        *[{"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{frame}"}} for frame in frames]
+      ]
+    }
+  ],
+  "max_tokens": 1500,
+  "temperature": 0.2
+}

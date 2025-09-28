@@ -1,0 +1,46 @@
+# Test coverage
+coverage
+__snapshots__
+
+# Build output
+build
+dist
+
+# Generated files
+*.generated.*
+*.d.ts
+*.tsbuildinfo
+
+# Config files
+*.config.js
+*.config.ts
+vite.config.ts
+vitest.config.ts
+
+# Package files
+package.json
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# GraphQL schema
+*.graphql
+
+# Environment files
+.env*
+
+# Static assets
+public/
+
+# Cache files
+.eslintcache
+.cache
+
+# IDE files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
