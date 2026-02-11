@@ -1,6 +1,6 @@
 # Core dependencies
 watchtower==3.0.1  # CloudWatch logging handler
-Pillow==10.3.0  # For image processing
+Pillow==12.1.1  # For image processing
 numpy==1.24.3
 opencv-python-headless==4.8.1.78
 
